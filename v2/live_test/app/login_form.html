@@ -1,0 +1,37 @@
+<div class="login-container">
+  <h1>Welcome</h1>
+
+  <label>Email</label>
+  <input id="email-input" placeholder="Enter email">
+
+  <label>Password</label>
+  <input id="password-input" type="password" placeholder="Enter password">
+
+  <button class="btn primary" data-testid="login-btn">
+    Sign in
+  </button>
+
+  <p class="error-message" style="display:none"></p>
+</div>
+
+<script>
+  document.querySelector('[data-testid="login-btn"]').onclick = () => {
+    const email = document.querySelector('#email-input').value;
+    const pass = document.querySelector('#password-input').value;
+    const error = document.querySelector('.error-message');
+
+    if (!email.includes('@')) {
+      error.textContent = 'Invalid email format';
+      error.style.display = 'block';
+      return;
+    }
+
+    if (pass.length < 4) {
+      error.textContent = 'Password too short';
+      error.style.display = 'block';
+      return;
+    }
+
+    window.location.href = '/dashboard';
+  };
+</script>
