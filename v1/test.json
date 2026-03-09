@@ -1,0 +1,7 @@
+{
+  "id": 123,
+  "name": "David",
+  "age": 27,
+  "roles": ["admin", "editor"],
+  "active": true
+}

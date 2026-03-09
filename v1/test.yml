@@ -1,0 +1,28 @@
+stages:
+  - install
+  - test
+  - report
+
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+  only:
+    - main
+
+run_tests:
+  stage: test
+  script:
+    - npm install
+    - npx playwright install
+    - npx playwright test
+  only:
+    - main
+
+upload_report:
+  stage: report
+  script:
+    - echo "Uploading report..."
+    - cp -r test-results /reports
+  only:
+    - main
